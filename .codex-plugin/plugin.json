@@ -1,0 +1,19 @@
+{
+  "name": "benjasanti-skills",
+  "version": "1.0.0",
+  "description": "BenjaSantii's personal skills, starting with the project PM that plans a Linear project and launches approved issues to Conductor Cloud.",
+  "author": {
+    "name": "BenjaSantii",
+    "url": "https://github.com/BenjaSantii"
+  },
+  "repository": "https://github.com/BenjaSantii/benjasanti-skills",
+  "homepage": "https://github.com/BenjaSantii/benjasanti-skills",
+  "keywords": ["linear", "conductor", "project-management"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "BenjaSantii Skills",
+    "shortDescription": "Personal skills of BenjaSantii.",
+    "developerName": "BenjaSantii",
+    "category": "Productivity"
+  }
+}
