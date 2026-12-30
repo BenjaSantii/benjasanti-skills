@@ -77,3 +77,15 @@ tabla `Banderas` del bloque `pm` y la decisión queda en `### Decisiones` del pl
 - Con muchas issues abiertas, propón lanzar pocas a la vez. Cada lanzamiento es una VM y una
   sesión de Opus.
 - Para lanzar, sigue [references/launch.md](references/launch.md).
+
+## Túneles a la base de producción
+
+Cada consulta abre una sesión de SSM. Si no la cierras, queda viva unos 20 minutos y, cuando se
+juntan muchas, nadie más puede entrar.
+
+- Al terminar, también si hay error, ejecuta `aws ssm terminate-session --session-id <id>`. El id
+  sale en la línea `Starting session with SessionId: ...`. Matar el proceso local no basta.
+- Ponlo en un `trap ... EXIT INT TERM HUP` del script, no como un paso aparte.
+- Junta varias consultas en un solo túnel cuando puedas.
+- Cierra solo las sesiones que abriste tú. Las demás pueden estar en uso.
+- Si le pasas el script a otro chat, pásale también esta regla.
